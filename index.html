@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B11C - Windows XP Nostalgia</title>
+    <style>
+        /* ==========================================================================
+           RESET & BASE STYLES
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body,
+        html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Tahoma', 'Segoe UI', Geneva, Verdana, sans-serif;
+            background-color: #000;
+            color: #fff;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ==========================================================================
+           1. BIOS SCREEN
+           ========================================================================== */
+        #bios-screen {
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            color: #c0c0c0;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            font-size: clamp(12px, 2vw, 16px);
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .bios-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #555;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .bios-highlight {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        /* ==========================================================================
+           2. WINDOWS XP BOOT SCREEN
+           ========================================================================== */
+        #boot-screen {
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .xp-boot-logo {
+            text-align: center;
+        }
+
+        .xp-boot-logo .ms-text {
+            font-size: 14px;
+            color: #ccc;
+            letter-spacing: 1px;
+            display: block;
+            text-align: left;
+            margin-bottom: -5px;
+        }
+
+        .xp-boot-logo .win-text {
+            font-size: clamp(32px, 6vw, 48px);
+            font-weight: bold;
+            color: #fff;
+            letter-spacing: -1px;
+        }
+
+        .xp-boot-logo .xp-sup {
+            color: #ff6600;
+            font-size: clamp(18px, 3vw, 24px);
+            vertical-align: super;
+            font-style: italic;
+        }
+
+        .boot-loader-box {
+            width: 220px;
+            height: 18px;
+            border: 2px solid #555;
+            border-radius: 6px;
+            padding: 2px;
+            overflow: hidden;
+            position: relative;
+            background: #000;
+        }
+
+        .boot-loader-bar {
+            width: 60px;
+            height: 100%;
+            display: flex;
+            gap: 3px;
+            position: absolute;
+            left: -60px;
+            animation: xpLoad 1.5s linear infinite;
+        }
+
+        .boot-loader-block {
+            width: 16px;
+            height: 100%;
+            background: linear-gradient(to bottom, #66a3ff, #0055cc, #66a3ff);
+            border-radius: 2px;
+        }
+
+        @keyframes xpLoad {
+            0% {
+                left: -60px;
+            }
+
+            100% {
+                left: 220px;
+            }
+        }
+
+        /* ==========================================================================
+           3. WINDOWS XP LOGIN SCREEN
+           ========================================================================== */
+        #login-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #003399 0%, #5a7edc 15%, #5a7edc 85%, #003399 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .login-top-bar {
+            height: 12%;
+            background: #003399;
+            border-bottom: 2px solid #f59b00;
+        }
+
+        .login-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            gap: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .login-main {
+                flex-direction: row;
+                gap: 50px;
+            }
+        }
+
+        .login-left {
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .login-left {
+                text-align: right;
+                border-right: 1px solid rgba(255, 255, 255, 0.35);
+                padding-right: 40px;
+            }
+        }
+
+        .login-left h1 {
+            font-size: clamp(28px, 5vw, 42px);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        .login-left p {
+            font-size: 14px;
+            color: #dbe8ff;
+            margin-top: 6px;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 10px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            max-width: 360px;
+            width: 100%;
+        }
+
+        .login-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 6px;
+            border: 3px solid #ffcc00;
+            background: linear-gradient(135deg, #ffcc00, #ff8800);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            flex-shrink: 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+        }
+
+        .login-form {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .login-username {
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .login-input-group {
+            display: flex;
+            gap: 6px;
+        }
+
+        .login-input-group input {
+            flex: 1;
+            padding: 6px 10px;
+            border-radius: 4px;
+            border: 1px solid #003399;
+            outline: none;
+            font-size: 14px;
+            min-width: 0;
+        }
+
+        .login-btn {
+            background: linear-gradient(to bottom, #48c948, #1e8e1e);
+            border: 1px solid #fff;
+            color: #fff;
+            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-btn:hover {
+            filter: brightness(1.1);
+        }
+
+        .login-hint {
+            font-size: 12px;
+            color: #e6f0ff;
+        }
+
+        .login-error {
+            font-size: 12px;
+            color: #ffd2d2;
+            font-weight: bold;
+            min-height: 16px;
+        }
+
+        .shake {
+            animation: shakeAnim 0.35s ease-in-out;
+        }
+
+        @keyframes shakeAnim {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-8px);
+            }
+
+            50% {
+                transform: translateX(8px);
+            }
+
+            75% {
+                transform: translateX(-6px);
+            }
+        }
+
+        .login-bottom-bar {
+            height: 12%;
+            background: #003399;
+            border-top: 2px solid #f59b00;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            font-size: 13px;
+            color: #dbe8ff;
+        }
+
+        /* ==========================================================================
+           4. WINDOWS XP DESKTOP
+           ========================================================================== */
+        #desktop-screen {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            /* GANTI WALLPAPER DI SINI */
+            /* Contoh: background: url('wallpaper.jpg') no-repeat center center / cover; */
+            background: linear-gradient(180deg, #2b6cb0 0%, #63b3ed 52%, #48bb78 53%, #2f855a 100%);
+            overflow: hidden;
+        }
+
+        /* Desktop Center Icon (Gallery) */
+        .desktop-center-area {
+            width: 100%;
+            height: calc(100% - 38px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .desktop-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 12px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.15s;
+            text-align: center;
+        }
+
+        .desktop-icon:hover {
+            background: rgba(11, 97, 255, 0.35);
+            outline: 1px dotted rgba(255, 255, 255, 0.8);
+        }
+
+        .desktop-icon-svg {
+            width: 60px;
+            height: 60px;
+            filter: drop-shadow(2px 3px 4px rgba(0, 0, 0, 0.45));
+        }
+
+        .desktop-icon-label {
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px #000, 0 0 6px #000;
+        }
+
+        /* ==========================================================================
+           5. WINDOWS XP WINDOW (GALLERY & NOTEPAD)
+           ========================================================================== */
+        .xp-window {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -52%);
+            width: 92%;
+            max-width: 720px;
+            height: 78%;
+            max-height: 540px;
+            background: #ece9d8;
+            border: 3px solid #0054e3;
+            border-radius: 8px 8px 4px 4px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            z-index: 20;
+            color: #000;
+        }
+
+        .xp-title-bar {
+            background: linear-gradient(180deg, #0997ff 0%, #0053ee 15%, #0050ee 85%, #06f 100%);
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 4px 4px 0 0;
+            color: #fff;
+            font-weight: bold;
+            font-size: 14px;
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+        }
+
+        .xp-title-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .xp-window-controls {
+            display: flex;
+            gap: 4px;
+        }
+
+        .xp-ctrl-btn {
+            width: 22px;
+            height: 22px;
+            border-radius: 3px;
+            border: 1px solid #fff;
+            color: #fff;
+            font-weight: bold;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .xp-btn-close {
+            background: linear-gradient(to bottom, #ff7b6b, #d92616);
+        }
+
+        .xp-btn-close:hover {
+            filter: brightness(1.15);
+        }
+
+        /* Gallery Content */
+        .gallery-toolbar {
+            background: #f1efe2;
+            border-bottom: 1px solid #aca899;
+            padding: 6px 12px;
+            font-size: 12px;
+            color: #444;
+        }
+
+        .gallery-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            background: #fff;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            align-content: start;
+        }
+
+        .photo-card {
+            background: #f9f9f9;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+            background: #ddd;
+        }
+
+        .photo-caption {
+            font-size: 12px;
+            color: #333;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .gallery-end-marker {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 16px 8px;
+            color: #666;
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        /* Notepad Window */
+        #notepad-window {
+            z-index: 30;
+            max-width: 600px;
+            height: 72%;
+        }
+
+        .notepad-body {
+            flex: 1;
+            background: #fff;
+            padding: 18px;
+            overflow-y: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #111;
+            white-space: pre-wrap;
+            user-select: text;
+        }
+
+        /* ==========================================================================
+           6. WINDOWS XP BALLOON NOTIFICATION
+           ========================================================================== */
+        #xp-balloon {
+            position: fixed;
+            bottom: 50px;
+            right: 16px;
+            width: 280px;
+            background: #ffffe1;
+            border: 1px solid #000;
+            border-radius: 8px;
+            padding: 12px 14px;
+            box-shadow: 3px 4px 12px rgba(0, 0, 0, 0.35);
+            color: #000;
+            z-index: 40;
+            cursor: pointer;
+            animation: popUp 0.3s ease-out;
+        }
+
+        #xp-balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 24px;
+            border-width: 10px 10px 0 0;
+            border-style: solid;
+            border-color: #ffffe1 transparent transparent transparent;
+        }
+
+        @keyframes popUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .balloon-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .balloon-sub {
+            font-size: 12px;
+            color: #333;
+        }
+
+        /* ==========================================================================
+           7. WINDOWS XP TASKBAR
+           ========================================================================== */
+        .xp-taskbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 38px;
+            background: linear-gradient(180deg, #3168d5 0%, #4993e6 10%, #245edb 30%, #1941a5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 50;
+            border-top: 1px solid #5ca0ff;
+        }
+
+        .start-btn {
+            height: 100%;
+            padding: 0 18px 0 12px;
+            background: linear-gradient(180deg, #4cb848 0%, #379c33 50%, #277d24 100%);
+            border: none;
+            border-radius: 0 12px 12px 0;
+            color: #fff;
+            font-weight: bold;
+            font-style: italic;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            box-shadow: 2px 0 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .system-tray {
+            height: 100%;
+            background: linear-gradient(180deg, #1691e5 0%, #0e72c2 100%);
+            border-left: 1px solid #095294;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: #fff;
+        }
+
+        .music-toggle-btn {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .music-toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .start-logo {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+            /* atau 'cover' kalau mau full kotak/bulat */
+            margin-right: 4px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ======================================================================
+         AUDIO PLAYER (GANTI SRC DENGAN FILE LAGU .MP3 KAMU)
+         ====================================================================== -->
+    <audio id="bgMusic" loop>
+        <!-- Letakkan file lagu.mp3 di folder yang sama dengan file HTML ini -->
+        <source src="YTSave.to_YouTube_Media_N17hR53jO9M_Hivi-Teman-Sejati-Lyrics_006_vbr.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ======================================================================
+         1. BIOS SCREEN
+         ====================================================================== -->
+    <div id="bios-screen">
+        <div>
+            <div class="bios-header">
+                <span>Award Modular BIOS v6.00PG</span>
+                <span>B11C-SMP-EDITION</span>
+            </div>
+            <p>Main Processor : Intel(R) Pentium(R) 4 CPU 2.80GHz</p>
+            <p>Memory Testing : <span class="bios-highlight">524288K OK</span></p>
+            <br>
+            <p>Detecting Primary Master ... B11C_MEMORIES_HDD</p>
+            <p>Detecting Primary Slave ... NOSTALGIA_CDROM</p>
+            <br>
+            <p class="bios-highlight">Initializing Nostalgia Engine...</p>
+        </div>
+        <p style="font-size: 12px; color: #888;">Press DEL to enter SETUP (Auto-booting...)</p>
+    </div>
+
+    <!-- ======================================================================
+         2. WINDOWS XP BOOT SCREEN
+         ====================================================================== -->
+    <div id="boot-screen" class="hidden">
+        <div class="xp-boot-logo">
+            <span class="ms-text">Microsoft</span>
+            <span class="win-text">Windows<span class="xp-sup">xp</span></span>
+        </div>
+        <div class="boot-loader-box">
+            <div class="boot-loader-bar">
+                <div class="boot-loader-block"></div>
+                <div class="boot-loader-block"></div>
+                <div class="boot-loader-block"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         3. WINDOWS XP LOGIN SCREEN
+         ====================================================================== -->
+    <div id="login-screen" class="hidden">
+        <div class="login-top-bar"></div>
+        <div class="login-main">
+            <div class="login-left">
+                <h1>Windows <span style="color:#ff9900; font-style:italic;">xp</span></h1>
+                <p>To begin, enter password for B11C</p>
+            </div>
+
+            <div class="login-card" id="loginCard">
+                <div class="login-avatar">B11C</div>
+                <div class="login-form">
+                    <div class="login-username">B11C</div>
+                    <div class="login-input-group">
+                        <input type="password" id="passwordInput" placeholder="Password..." autocomplete="off">
+                        <button class="login-btn" id="loginBtn" title="Login">→</button>
+                    </div>
+                    <div class="login-hint">Hint: Password sama dengan username (B11C)</div>
+                    <div class="login-error" id="loginError"></div>
+                </div>
+            </div>
+        </div>
+        <div class="login-bottom-bar">
+            <span>B11C Nostalgia Computer</span>
+            <span>SMP Memories Edition</span>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         4. WINDOWS XP DESKTOP
+         ====================================================================== -->
+    <div id="desktop-screen" class="hidden">
+        <div class="desktop-center-area">
+            <!-- Ikon Gallery di tengah layar -->
+            <div class="desktop-icon" id="openGalleryBtn">
+                <svg class="desktop-icon-svg" viewBox="0 0 64 64" fill="none">
+                    <path
+                        d="M6 16C6 12.6863 8.68629 10 12 10H24L30 16H52C55.3137 16 58 18.6863 58 22V48C58 51.3137 55.3137 54 52 54H12C8.68629 54 6 51.3137 6 48V16Z"
+                        fill="#FFD15C" stroke="#B8860B" stroke-width="2" />
+                    <rect x="14" y="24" width="36" height="24" rx="2" fill="#FFFFFF" stroke="#4A90E2"
+                        stroke-width="2" />
+                    <circle cx="24" cy="32" r="3" fill="#FF9900" />
+                    <path d="M16 45L26 35L34 42L40 36L48 45H16Z" fill="#4CAF50" />
+                </svg>
+                <span class="desktop-icon-label">Gallery B11C</span>
+            </div>
+        </div>
+
+        <!-- ==================================================================
+             5. GALLERY WINDOW
+             ================================================================== -->
+        <div id="gallery-window" class="xp-window hidden">
+            <div class="xp-title-bar">
+                <div class="xp-title-left">
+                    <span>📁 Gallery Kenangan - B11C</span>
+                </div>
+                <div class="xp-window-controls">
+                    <button class="xp-ctrl-btn xp-btn-close" id="closeGalleryBtn" title="Tutup">✕</button>
+                </div>
+            </div>
+            <div class="gallery-toolbar">
+                Scroll ke bawah untuk melihat semua foto kenangan SMP kita 👇
+            </div>
+            <div class="gallery-body" id="galleryScrollArea">
+                <!-- ==========================================================
+                     GANTI FOTO & CAPTION DI SINI
+                     Cukup ubah bagian src="..." dan teks di dalam <div class="photo-caption">
+                     ========================================================== -->
+                <div class="photo-card">
+                    <img src="image/WhatsApp Image 2026-12-09 at 19.19.09 (2).jpeg" alt="Foto 1">
+                    <div class="photo-caption">Sholat bersama</div>
+                </div>
+
+                <div class="photo-card">
+                    <img src="image/WhatsApp Image 2026-12-09 at 19.19.08 (1).jpeg" alt="Foto 2">
+                    <div class="photo-caption">Foto Ikonik</div>
+                </div>
+
+                <div class="photo-card">
+                    <img src="image/WhatsApp Image 2026-12-09 at 19.19.10 (2).jpeg" alt="Foto 3">
+                    <div class="photo-caption">dieng momen</div>
+                </div>
+
+                <div class="photo-card">
+                    <img src="image/WhatsApp Image 2026-12-09 at 19.19.10.jpeg" alt="Foto 4">
+                    <div class="photo-caption">Foto kalau di liatin makin kangen</div>
+                </div>
+
+                <div class="photo-card">
+                    <img src="image/WhatsApp Image 2026-12-09 at 19.19.10 (1).jpeg" alt="Foto 5">
+                    <div class="photo-caption">Foto pasca lulus dan udah pada gede</div>
+                </div>
+
+                <div class="photo-card">
+                    <img src="image/WhatsApp Image 2026-12-09 at 19.19.08.jpeg" alt="Foto 6">
+                    <div class="photo-caption">foto reuni</div>
+                </div>
+
+                <div class="gallery-end-marker">
+                    — Akhir dari Galeri B11C —
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================================================================
+             6. DEVELOPER LETTER WINDOW (NOTEPAD)
+             ================================================================== -->
+        <div id="notepad-window" class="xp-window hidden">
+            <div class="xp-title-bar">
+                <div class="xp-title-left">
+                    <span>📝 Surat_Untuk_B11C.txt - Notepad</span>
+                </div>
+                <div class="xp-window-controls">
+                    <button class="xp-ctrl-btn xp-btn-close" id="closeNotepadBtn" title="Tutup">✕</button>
+                </div>
+            </div>
+            <!-- ==============================================================
+                 EDIT ISI SURAT TERIMA KASIH DI SINI
+                 ============================================================== -->
+            <div class="notepad-body" id="letterContent">HOY, wahai teman-teman baikku.
+
+Gue buat ini iseng doang, cuma buat nostalgia aja. Gue cuma pengen terima kasih aja, lu pada masih inget sama temen-temen SMP. Gue juga terima kasih, 3 tahun bareng-bareng dan berlanjut 3 tahun di SMA/SMK, kita masih bisa komunikasi dengan baik.
+
+Gue harap kita semua tetep bisa jaga komunikasi dan persahabatan kita, walaupun nanti udah pada fokus kuliah atau kerja. Tapi kalau kosong, minimal jawab grup gitu, brok—jangan cool-cool amat.
+
+Kalau ada waktu, ya atur jadwal buat ketemu lagi gitu, di cafe atau di mana kek, yang penting silaturahmi tetep terjaga.
+
+Sang developer B11C (Akhtar Ganteng)
+            </div>
+        </div>
+
+        <!-- ==================================================================
+             7. BALLOON NOTIFICATION
+             ================================================================== -->
+        <div id="xp-balloon" class="hidden">
+            <div class="balloon-header">
+                <span>📩 Ada surat dari developer</span>
+                <span style="font-size:11px; color:#666;">✕</span>
+            </div>
+            <div class="balloon-sub">Klik di sini untuk membuka surat.</div>
+        </div>
+
+        <!-- ==================================================================
+             8. TASKBAR
+             ================================================================== -->
+        <div class="xp-taskbar">
+            <button class="start-btn" id="startBtn">
+                <img src="image/625997882_17965231551038929_7221691992867191564_n.jpg" alt="Logo" class="start-logo"> Start
+            </button>
+            <div class="system-tray">
+                <button class="music-toggle-btn" id="musicToggleBtn">🔊 Pause Lagu</button>
+                <span id="liveClock">12:00</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==================================================================
+           ELEMENT REFERENCES
+           ================================================================== */
+        const biosScreen = document.getElementById('bios-screen');
+        const bootScreen = document.getElementById('boot-screen');
+        const loginScreen = document.getElementById('login-screen');
+        const desktopScreen = document.getElementById('desktop-screen');
+
+        const passwordInput = document.getElementById('passwordInput');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginCard = document.getElementById('loginCard');
+        const loginError = document.getElementById('loginError');
+
+        const openGalleryBtn = document.getElementById('openGalleryBtn');
+        const galleryWindow = document.getElementById('gallery-window');
+        const closeGalleryBtn = document.getElementById('closeGalleryBtn');
+        const galleryScrollArea = document.getElementById('galleryScrollArea');
+
+        const xpBalloon = document.getElementById('xp-balloon');
+        const notepadWindow = document.getElementById('notepad-window');
+        const closeNotepadBtn = document.getElementById('closeNotepadBtn');
+
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggleBtn = document.getElementById('musicToggleBtn');
+        const liveClock = document.getElementById('liveClock');
+
+        let notificationShown = false;
+
+        /* ==================================================================
+           1. RETRO STARTUP CHIME (WEB AUDIO API)
+           ================================================================== */
+        function playStartupChime() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const notes = [392.00, 523.25, 659.25, 783.99]; // G4, C5, E5, G5
+                notes.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.14);
+                    gain.gain.setValueAtTime(0.12, ctx.currentTime + idx * 0.14);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.6);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + idx * 0.14);
+                    osc.stop(ctx.currentTime + idx * 0.14 + 0.65);
+                });
+            } catch (e) {
+                console.log('AudioContext not supported or blocked.');
+            }
+        }
+
+        /* ==================================================================
+           2. BIOS -> BOOT -> LOGIN SEQUENCE
+           ================================================================== */
+        window.onload = function () {
+            updateClock();
+            setInterval(updateClock, 1000);
+
+            // BIOS selama 2.5 detik -> Boot Screen
+            setTimeout(() => {
+                biosScreen.classList.add('hidden');
+                bootScreen.classList.remove('hidden');
+
+                // Boot Screen selama 2.5 detik -> Login Screen
+                setTimeout(() => {
+                    bootScreen.classList.add('hidden');
+                    loginScreen.classList.remove('hidden');
+                    passwordInput.focus();
+                }, 2500);
+            }, 2500);
+        };
+
+        /* ==================================================================
+           3. LOGIN LOGIC (PASSWORD: B11C)
+           ================================================================== */
+        function attemptLogin() {
+            const val = passwordInput.value.trim();
+            if (val.toUpperCase() === 'B11C') {
+                loginError.textContent = '';
+                loginScreen.classList.add('hidden');
+                desktopScreen.classList.remove('hidden');
+
+                // Mainkan suara startup & lagu latar
+                playStartupChime();
+                bgMusic.play().catch(() => {
+                    musicToggleBtn.textContent = '🔇 Play Lagu';
+                });
+            } else {
+                loginError.textContent = 'Password salah! Coba ketik: B11C';
+                loginCard.classList.remove('shake');
+                void loginCard.offsetWidth; // trigger reflow
+                loginCard.classList.add('shake');
+            }
+        }
+
+        loginBtn.addEventListener('click', attemptLogin);
+        passwordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') attemptLogin();
+        });
+
+        /* ==================================================================
+           4. DESKTOP, GALLERY & SCROLL NOTIFICATION
+           ================================================================== */
+        openGalleryBtn.addEventListener('click', () => {
+            galleryWindow.classList.remove('hidden');
+        });
+
+        closeGalleryBtn.addEventListener('click', () => {
+            galleryWindow.classList.add('hidden');
+        });
+
+        // Deteksi scroll sampai mentok bawah di Gallery
+        galleryScrollArea.addEventListener('scroll', () => {
+            if (notificationShown) return;
+            const { scrollTop, scrollHeight, clientHeight } = galleryScrollArea;
+            if (scrollTop + clientHeight >= scrollHeight - 15) {
+                notificationShown = true;
+                xpBalloon.classList.remove('hidden');
+            }
+        });
+
+        // Klik notifikasi -> buka surat Notepad
+        xpBalloon.addEventListener('click', () => {
+            xpBalloon.classList.add('hidden');
+            notepadWindow.classList.remove('hidden');
+        });
+
+        closeNotepadBtn.addEventListener('click', () => {
+            notepadWindow.classList.add('hidden');
+        });
+
+        /* ==================================================================
+           5. TASKBAR: MUSIC TOGGLE & LIVE CLOCK
+           ================================================================== */
+        musicToggleBtn.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                bgMusic.play().then(() => {
+                    musicToggleBtn.textContent = '🔊 Pause Lagu';
+                }).catch(() => { });
+            } else {
+                bgMusic.pause();
+                musicToggleBtn.textContent = '🔇 Play Lagu';
+            }
+        });
+
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const mins = String(now.getMinutes()).padStart(2, '0');
+            liveClock.textContent = `${hours}:${mins}`;
+        }
+    </script>
+</body>
+
+</html>
